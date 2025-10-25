@@ -1,63 +1,60 @@
 #include "../include/figure.h"
 #include "../include/point.h"
+#include "../include/rectangle.h"
 
 
-using namespace std;
+Rectangle::Rectangle() : p1{0,0}, p2{0,0} {}
 
-class Rectangle : public Figure {
-private:
-    Point p1, p2;
+Rectangle::Rectangle(Point a, Point b) : p1(a), p2(b) {}
 
-public:
-    Rectangle() : p1{0,0}, p2{0,0} {}
-    Rectangle(Point a, Point b) : p1(a), p2(b) {}
-    
-    Rectangle(const Rectangle& other) : p1(other.p1), p2(other.p2) {}
-    Rectangle& operator=(const Rectangle& other) {
-        if (this != &other) {
-            p1 = other.p1;
-            p2 = other.p2;
-        }
-        return *this;
+Rectangle::Rectangle(const Rectangle& other) : p1(other.p1), p2(other.p2) {}
+
+Rectangle& Rectangle::operator=(const Rectangle& other) {
+    if (this != &other) {
+        p1 = other.p1;
+        p2 = other.p2;
     }
-    Rectangle(Rectangle&& other) noexcept : p1(other.p1), p2(other.p2) {}
-    Rectangle& operator=(Rectangle&& other) noexcept {
-        if (this != &other) {
-            p1 = other.p1;
-            p2 = other.p2;
-        }
-        return *this;
-    }
+    return *this;
+}
 
-    Figure* Rectangle::clone() const override {
-        return new Rectangle(*this);
-    }
+Rectangle::Rectangle(Rectangle&& other) noexcept : p1(other.p1), p2(other.p2) {}
 
-    Point geometricCenter() const override {
-        return Point{(p1.x + p2.x) / 2.0, (p1.y + p2.y) / 2.0};
+Rectangle& Rectangle::operator=(Rectangle&& other) noexcept {
+    if (this != &other) {
+        p1 = other.p1;
+        p2 = other.p2;
     }
+    return *this;
+}
 
-    double area() const override {
-        return abs((p1.x - p2.x) * (p1.y - p2.y));
-    }
+Figure* Rectangle::clone() const {
+    return new Rectangle(*this);
+}
 
-    void print(ostream& os) const override {
-        Point p3 = {p1.x, p2.y};
-        Point p4 = {p2.x, p1.y};
-        os << "Прямоугольник с точками: " << p1 << " " << p3 << " " << p2 << " " << p4;
-    }
+Point Rectangle::geometricCenter() const {
+    return Point{(p1.x + p2.x) / 2.0, (p1.y + p2.y) / 2.0};
+}
 
-    void read(istream& is) override {
-        cout << "Введите две противоположные точки прямоугольника: ";
-        is >> p1 >> p2;
-    }
+double Rectangle::area() const {
+    return abs((p1.x - p2.x) * (p1.y - p2.y));
+}
 
-    bool isEqual(const Figure& other) const override {
-        const Rectangle* otherRect = dynamic_cast<const Rectangle*>(&other);
-        if (otherRect == nullptr) {
-            return false; 
-        }
-        return (p1 == otherRect->p1 && p2 == otherRect->p2) ||
-               (p1 == otherRect->p2 && p2 == otherRect->p1);
+void Rectangle::print(ostream& os) const {
+    Point p3 = {p1.x, p2.y};
+    Point p4 = {p2.x, p1.y};
+    os << "Прямоугольник с точками: " << p1 << " " << p3 << " " << p2 << " " << p4;
+}
+
+void Rectangle::read(istream& is) {
+    cout << "Введите две противоположные точки прямоугольника: ";
+    is >> p1 >> p2;
+}
+
+bool Rectangle::isEqual(const Figure& other) const {
+    const Rectangle* otherRect = dynamic_cast<const Rectangle*>(&other);
+    if (otherRect == nullptr) {
+        return false; 
     }
-};
+    return (p1 == otherRect->p1 && p2 == otherRect->p2) ||
+           (p1 == otherRect->p2 && p2 == otherRect->p1);
+}

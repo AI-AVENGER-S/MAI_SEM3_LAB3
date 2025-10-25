@@ -9,7 +9,7 @@ using namespace std;
 
 class Trapezoid : public Figure {
 private:
-    Point p1, p2;
+    Point p1, p2, p3, p4;
     double cross(Point a, Point b) const;
 
 public:
