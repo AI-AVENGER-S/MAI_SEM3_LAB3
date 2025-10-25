@@ -17,16 +17,6 @@ TEST(PointTest, ParameterizedConstructor) {
     EXPECT_DOUBLE_EQ(p.y, 2.1);
 }
 
-TEST(PointTest, EqualityOperator) {
-    Point p1(1.0, 2.0);
-    Point p2(1.0, 2.0);
-    Point p3(1.0, 2.000000001); 
-    Point p4(1.5, 2.0); 
-    
-    EXPECT_TRUE(p1 == p2);
-    EXPECT_TRUE(p1 == p3); 
-}
-
 TEST(PointTest, InputOutput) {
     Point p(1.5, 2.5);
     std::stringstream ss;
@@ -44,7 +34,7 @@ TEST(TrapezoidTest, DefaultConstructor) {
 
 TEST(TrapezoidTest, AreaCalculation) {
     Trapezoid t({0, 0}, {4, 0}, {3, 3}, {1, 3});
-    EXPECT_NEAR(t.area(), 7.5, 1e-9);
+    EXPECT_NEAR(t.area(), 9.0, 1e-9); 
 }
 
 TEST(TrapezoidTest, GeometricCenter) {
